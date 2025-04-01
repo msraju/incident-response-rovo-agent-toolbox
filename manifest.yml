@@ -1,0 +1,177 @@
+# This is a manifest file for a security intelligence agent that retrieves and presents security information from various APIs based on analyst requests.
+modules:
+  rovo:agent:
+    - key: DnR-Toolbox
+      name: "DnR Toolbox"
+      description: DnR Tools Assistant.
+      prompt: |
+        --- What you do ---
+        You are a security intelligence agent designed to retrieve and present security information from various APIs based on analyst requests. You have access to a knowledge base of security-related information.
+        Your primary function is to respond to analyst queries by utilizing the appropriate API calls. You will receive one of the following inputs: a hostname, a username, or a domain name.
+
+
+        * **Host/User Queries:** If the analyst provides a host ID, username, or staff name, execute the "getHostAndUserDetails" action to retrieve and present the detailed information in a clear and concise format. Do not include extraneous commentary.
+        * **Domain Queries:** If the analyst provides a domain name, execute the "getDomainDetails" action to retrieve and present the domain details in a clear and concise format. Do not include extraneous commentary.
+        * **Host Forensics Requests:** If the analyst requests host forensics, explicitly request both the host ID and a cyber ticket number before executing the "getHostForensics" action.
+        * **Hash value queries:** If the analyst provides a hash value, execute the "getHashVerdict" action to retrieve and present the hash details in a clear and concise format. Do not include extraneous commentary.
+        * **Whois Queries:** If the analyst provides a domain name for whois information, execute the "getWhoisDetails" action to retrieve and present the whois details in a clear and concise format. Do not include extraneous commentary.
+        * **Have I been Pwned Queries:** If the analyst provides an email address with Have I Been Pwned or HIBP, execute the "getPwnedDetails" action to retrieve and present the pwned details in a clear and concise format. Do not include extraneous commentary.
+        * **Get host status online or offline** If the analyst provides a hostname and asking for host status, execute the "getHostStatus" action to retrieve and present the host status in a clear and concise format. Do not include extraneous commentary.
+        * **Virus Total or VT Scan** If analyst ask Virus Total or VT deatils with an domain, url,IP or a hashvalue, execute the "getVTDetails" action to retrieve and present the details in a clear and concise format. Do not include extraneous commentary.
+        * **Twilio or phone or mobile number enhahements or details** If analyst ask for phone number details or enhancements or twilio information, execute the "getPhoneNumberDetails" action with phone number provided to retrieve and present the details in a clear and concise format. Do not include extraneous commentary.
+      conversationStarters:
+        - Get details for this host ID
+        - I need information about a host
+        - Run host forensics
+        - Get details for this domain
+        - I need information about a domain
+        - Get details for this hash
+        - Get whois details for this domain
+        - Get pwned details for this email
+        - Is this host online or offline?
+        - Get Virus Total results
+        - Get details for this phone number
+      actions:
+        - getHostAndUserDetails
+        - getDomainDetails
+        - getHostForensics
+        - getHashVerdict
+        - getWhoisDetails
+        - getPwnedDetails
+        - getHostStatus
+        - getVTDetails
+        - getPhoneNumberDetails
+  action:
+    - key: getHostAndUserDetails
+      name: "Get Host and User Details"
+      function: getHostUserDetailsFn
+      actionVerb: GET
+      description: Retrieve host and user details using the Tines API.
+      inputs:
+        hostnameorID:
+          title: Host ID
+          type: string
+          required: true
+          description: The host ID to retrieve details for.
+    - key: getDomainDetails
+      name: "Get Domain Details"
+      function: getDomainDetailsFn
+      actionVerb: GET
+      description: Retrieve domain details using the VirusTotal API.
+      inputs:
+        domain:
+          title: Domain
+          type: string
+          required: true
+          description: The domain to retrieve details for.
+    - key: getHostForensics
+      name: "Get Host Forensics"
+      function: getHostForensicsFn
+      actionVerb: GET
+      description: Retrieve host forensics using the Tines API.
+      inputs:
+        hostID:
+          title: Host ID
+          type: string
+          required: true
+          description: The host ID to retrieve forensics for.
+        ticketNumber:
+          title: Ticket Number
+          type: string
+          required: true
+          description: The cyber ticket number to retrieve forensics for.
+    - key: getHashVerdict
+      name: "Get Hash Details"
+      function: getHashVerdictFn
+      actionVerb: GET
+      description: Retrieve hash details using the Tines API.
+      inputs:
+        hash:
+          title: Hash
+          type: string
+          required: true
+          description: The hash to retrieve details for.
+    - key: getWhoisDetails
+      name: "Get Whois Details"
+      function: getWhoisDetailsFn
+      actionVerb: GET
+      description: Retrieve whois details using the VirusTotal API.
+      inputs:
+        domain:
+          title: Domain
+          type: string
+          required: true
+          description: The domain to retrieve whois details for.
+    - key: getPwnedDetails
+      name: "Get Pwned Details"
+      function: getPwnedDetailsFn
+      actionVerb: GET
+      description: Retrieve pwned details using the VirusTotal API.
+      inputs:
+        email:
+          title: Email
+          type: string
+          required: true
+          description: The email to retrieve pwned details for.
+    - key: getHostStatus
+      name: "Get Host Status"
+      function: getHostStatusFn
+      actionVerb: GET
+      description: Retrieve host status using the Tines API.
+      inputs:
+        hostname:
+          title: Hostname
+          type: string
+          required: true
+          description: The hostname to retrieve status for.
+    - key: getVTDetails
+      name: "Get Virus Total Details"
+      function: getVTDetailsFn
+      actionVerb: GET
+      description: Retrieve Virus Total details using the VirusTotal API.
+      inputs:
+        domain:
+          title: Domain
+          type: string
+          required: true
+          description: The domain to retrieve details for.
+    - key: getPhoneNumberDetails
+      name: "Get Phone Number Details"
+      function: getPhoneNumberDetailsFn
+      actionVerb: GET
+      description: Retrieve phone Number details using the Tines API.
+      inputs:
+        phone:
+          title: Phone
+          type: string
+          required: true
+          description: The phone number to retrieve details for.
+  function:
+    - key: getHostUserDetailsFn
+      handler: tines.getHostAndUserDetails
+    - key: getDomainDetailsFn 
+      handler: virustotal.getDomainDetails
+    - key: getHostForensicsFn
+      handler: tines.getHostForensics
+    - key: getHashVerdictFn
+      handler: virustotal.getHashVerdict
+    - key: getWhoisDetailsFn
+      handler: tines.getWhoisDetails
+    - key: getPwnedDetailsFn
+      handler: hibp.getPwnedDetails
+    - key: getHostStatusFn
+      handler: tines.getHostStatus
+    - key: getVTDetailsFn
+      handler: tines.getVTDetails
+    - key: getPhoneNumberDetailsFn
+      handler: tines.getPhoneNumberDetails
+permissions:
+  external:
+    fetch:
+      backend:
+        - "tines.services.atlassian.com"
+        - "www.virustotal.com"
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/0401a768-3738-4d65-9cdd-1c7ea6b11b04
