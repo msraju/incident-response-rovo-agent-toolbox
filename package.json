@@ -6,6 +6,6 @@
   "license": "MIT",
   "private": true,
   "dependencies": {
-    "@forge/api": "^5.1.0"
+    "@forge/api": "^5.2.0"
   }
 }

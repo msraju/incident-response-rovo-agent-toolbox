@@ -149,7 +149,7 @@ modules:
   function:
     - key: getHostUserDetailsFn
       handler: tines.getHostAndUserDetails
-    - key: getDomainDetailsFn 
+    - key: getDomainDetailsFn
       handler: virustotal.getDomainDetails
     - key: getHostForensicsFn
       handler: tines.getHostForensics
@@ -166,6 +166,8 @@ modules:
     - key: getPhoneNumberDetailsFn
       handler: tines.getPhoneNumberDetails
 permissions:
+  scopes:
+    - read:me
   external:
     fetch:
       backend:
@@ -174,4 +176,4 @@ permissions:
 app:
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/0401a768-3738-4d65-9cdd-1c7ea6b11b04
+  id: ari:cloud:ecosystem::app/00f7413c-7518-4ffd-921d-32892708be67
