@@ -125,7 +125,7 @@ export async function getHostStatus(payload, context) {
   console.log('Sending request to Tines API...');
 
   // Construct the URL with the hostnameorID as a query parameter
-  const url = new URL("https://tines.services.atlassian.com/webhook/9598ce5fdf52899abd55e9b8ebe2c94c/efad21da40072bb4fb14f65c1fd0542a?mode=test");
+  const url = new URL("https://tines.services.atlassian.com/webhook/985ac6336f002182688d02d51a9fc0c1/efad21da40072bb4fb14f65c1fd0542a");
   url.searchParams.set("user-inputs", hostnameorID); // Correct way to pass data in GET
   url.searchParams.set("issuekey", "CYBER-154143");
 

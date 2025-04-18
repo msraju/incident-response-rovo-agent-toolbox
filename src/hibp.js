@@ -9,7 +9,7 @@ export async function getPwnedDetails(payload, context) {
     console.log('Extracted email:', email);
   
     console.log('Sending request to Tines API for HIBP details...');
-    const url = new URL("https://tines.services.atlassian.com/webhook/1fb30fa507b4462b4640f6ba59dbfa74/12f1115e9464e64ca1c865b4e537d0a5?mode=test");
+    const url = new URL("https://tines.services.atlassian.com/webhook/8e051f7f892da396e12806b2d9c9ad29/12f1115e9464e64ca1c865b4e537d0a5");
     url.searchParams.set("email", email);
   
     const tinesResponse = await fetch(url.toString(), {

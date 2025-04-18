@@ -172,7 +172,6 @@ permissions:
     fetch:
       backend:
         - "tines.services.atlassian.com"
-        - "www.virustotal.com"
 app:
   runtime:
     name: nodejs22.x
