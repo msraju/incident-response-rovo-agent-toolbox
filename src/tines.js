@@ -88,7 +88,7 @@ export async function getWhoisDetails(payload, context) {
   console.log('Extracted domain:', domain);
 
   console.log('Sending request to Tines API for WHOIS details...');
-  const url = new URL("https://tines.services.atlassian.com/webhook/068d96d21448a07afafcc1df78a9081c/4365ff561e45fe784788031d82c80ea5?mode=test");
+  const url = new URL("https://tines.services.atlassian.com/webhook/4df70ba8f97def88b519e69d6697d33c/4365ff561e45fe784788031d82c80ea5");
   url.searchParams.set("domain", domain);
 
   const tinesResponse = await fetch(url.toString(), {
