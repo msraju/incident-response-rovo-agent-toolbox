@@ -162,8 +162,8 @@ export async function getVTDetails(payload, context) {
   console.log('Extracted domain:', domain);
 
   console.log('Sending request to Tines API for VirusTotal details...');
-  const url = new URL("https://tines.services.atlassian.com/webhook/8307126d6e1743bf62b55d32dd068a34/bf6c84f0b40fc33ce161a64279bd1b18?mode=test");
-  url.searchParams.set("domain", domain);
+  const url = new URL("https://tines.services.atlassian.com/webhook/377150a2ce178898f435a41bed2c87fd/bf6c84f0b40fc33ce161a64279bd1b18");
+  url.searchParams.set("domain", domain); // Correct way to pass data in GET
 
   const tinesResponse = await fetch(url.toString(), {
     method: "GET",
@@ -196,7 +196,7 @@ export async function getPhoneNumberDetails(payload, context) {
   console.log('Extracted phoneNumber:', phoneNumber);
 
   console.log('Sending request to Tines API for Phone details...');
-  const url = new URL("https://tines.services.atlassian.com/webhook/a7b46326143b0024309fddd01180d55e/11c0f154052884d3807a7618db91d72c?mode=test");
+  const url = new URL("https://tines.services.atlassian.com/webhook/b82328e70732a1e2432aac8b46c30581/e3297a9558f0c84cc0ec40bc338cc81e");
   url.searchParams.set("phoneNumber", phoneNumber); // Correct way to pass data in GET
   
   const tinesResponse = await fetch(url.toString(), {
