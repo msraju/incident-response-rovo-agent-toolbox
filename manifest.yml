@@ -4,6 +4,7 @@ modules:
     - key: DnR-Toolbox
       name: "DnR Toolbox"
       description: DnR Tools Assistant.
+      icon: src/icon.png
       prompt: |
         --- What you do ---
         You are a security intelligence agent designed to retrieve and present security information from various APIs based on analyst requests. You have access to a knowledge base of security-related information.
