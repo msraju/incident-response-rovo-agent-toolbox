@@ -150,12 +150,8 @@ modules:
   function:
     - key: getHostUserDetailsFn
       handler: tines.getHostAndUserDetails
-    - key: getDomainDetailsFn
-      handler: virustotal.getDomainDetails
     - key: getHostForensicsFn
       handler: tines.getHostForensics
-    - key: getHashVerdictFn
-      handler: virustotal.getHashVerdict
     - key: getWhoisDetailsFn
       handler: tines.getWhoisDetails
     - key: getPwnedDetailsFn
